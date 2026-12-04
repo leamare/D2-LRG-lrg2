@@ -335,6 +335,8 @@
     "pings": "Pings no Mapa",
     "pings_per_minute": "Sinalizações por minuto",
     "stuns": "Atordoamentos",
+    "longest_streak": "Sequência mais longa",
+    "longest_streak_s": "Máx.sequência",
     "courier_kills": "Entregadores abatidos",
     "couriers_killed_by_player": "Entregadores abatidos por um jogador",
     "couriers_killed_in_game": "Entregadores abatidos na partida",

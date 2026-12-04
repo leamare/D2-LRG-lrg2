@@ -314,6 +314,8 @@
   "pings": "Пингов по карте",
   "pings_per_minute": "Пингов в минуту",
   "stuns": "Оглушение",
+  "longest_streak": "Самая длинная серия",
+  "longest_streak_s": "Макс.серия",
   "courier_kills": "Убито курьеров",
   "couriers_killed_by_player": "Убито курьеров игроком",
   "couriers_killed_in_game": "Убито курьеров в матче",

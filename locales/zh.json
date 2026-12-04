@@ -351,6 +351,8 @@
   "pings": "地图信号",
   "pings_per_minute": "每分钟信号",
   "stuns": "眩晕",
+  "longest_streak": "最长连杀",
+  "longest_streak_s": "最高连杀",
   "courier_kills": "信使击杀",
   "couriers_killed_by_player": "玩家信使击杀",
   "couriers_killed_in_game": "比赛信使击杀",

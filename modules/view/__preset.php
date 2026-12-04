@@ -73,6 +73,8 @@ const SUMMARY_GROUPS = [
   'hero_damage_per_min_s' => 'combat',
   'taken_damage_per_min_s' => 'combat',
   'stuns' => 'combat',
+  'rampages' => 'combat',
+  'longest_streak' => 'combat',
 
   'wards_placed' => 'vision',
   'sentries_placed' => 'vision',
@@ -172,6 +174,7 @@ const SUMMARY_KEYS_REPLACEMENTS = [
   "opener_ratio" => "opener_ratio_s",
   "opener_pick_winrate" => "opener_pick_winrate_s",
   "duration" => "duration_s",
+  "longest_streak" => "longest_streak_s",
 
   "opener_pick_radiant_winrate" => "opener_pick_radiant_winrate_s",
   "opener_pick_dire_winrate" => "opener_pick_dire_winrate_s",

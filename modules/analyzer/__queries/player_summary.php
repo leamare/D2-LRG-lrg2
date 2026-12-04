@@ -34,7 +34,9 @@ function rg_query_player_summary(&$conn, $cluster = null, $players = null) {
             SUM(ml.assists)/count(distinct ml.matchid) assists,
             SUM(am.pings)/count(distinct ml.matchid) pings,
             SUM(CASE WHEN am.stuns >= 0 THEN 1 ELSE 0 END) stuns_cnt,
-            SUM(rs.rshs)/SUM(1) roshs_cnt
+            SUM(rs.rshs)/SUM(1) roshs_cnt,
+            SUM(CASE WHEN am.multi_kill >= 5 THEN 1 ELSE 0 END)/SUM(1) rampages,
+            SUM(IFNULL(am.streak, 0))/SUM(1) longest_streak
           FROM matchlines ml LEFT JOIN
             adv_matchlines am
                 ON am.matchid = ml.matchid AND am.heroid = ml.heroid
@@ -75,6 +77,8 @@ function rg_query_player_summary(&$conn, $cluster = null, $players = null) {
       "taken_damage_per_min_s" => $row[11],
       "stuns" => $row[12]/($row[20] == 0 ? 1 : $row[20]),
       "roshan_kills_with_team" => $row[21],
+      "rampages" => $row[22],
+      "longest_streak" => $row[23],
       "lh_at10" => $row[13],
       "lasthits_per_min_s" => $row[14],
       "pings" => $row[19],

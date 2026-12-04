@@ -314,6 +314,8 @@
     "pings": "Map pings",
     "pings_per_minute": "Pings per minute",
     "stuns": "Stuns",
+    "longest_streak": "Longest Streak",
+    "longest_streak_s": "Max.Streak",
     "courier_kills": "Courier kills",
     "couriers_killed_by_player": "Couriers killed by a player",
     "couriers_killed_in_game": "Couriers killed in match",

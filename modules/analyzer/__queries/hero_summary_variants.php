@@ -20,6 +20,8 @@ function rg_query_hero_summary_variants(&$conn, $role = 0, $cluster = null, $pla
     "taken_damage_per_min_s" => 0,
     "stuns" => 0,
     "roshan_kills_with_team" => 0,
+    "rampages" => 0,
+    "longest_streak" => 0,
     "lh_at10" => 0,
     "lasthits_per_min_s" => 0,
     "duration" => 0,
@@ -49,6 +51,8 @@ function rg_query_hero_summary_variants(&$conn, $role = 0, $cluster = null, $pla
             SUM(m.duration)/(SUM(1)*60) avg_duration,
             SUM(CASE WHEN am.stuns >= 0 THEN 1 ELSE 0 END) stuns_cnt,
             SUM(rs.rshs)/SUM(1) roshs_cnt,
+            SUM(CASE WHEN am.multi_kill >= 5 THEN 1 ELSE 0 END)/SUM(1) rampages,
+            SUM(IFNULL(am.streak, 0))/SUM(1) longest_streak,
             ml.variant variant
           FROM matchlines ml LEFT JOIN
             adv_matchlines am
@@ -75,7 +79,7 @@ function rg_query_hero_summary_variants(&$conn, $role = 0, $cluster = null, $pla
       $row[$k] = round($row[$k], 4);
     }
 
-    $res[$row[0].'-'.$row[18]] = [
+    $res[$row[0].'-'.$row[20]] = [
       "matches_s"=> +$row[1],
       "winrate_s"=> +$row[2],
       "kills" => +$row[3],
@@ -89,6 +93,8 @@ function rg_query_hero_summary_variants(&$conn, $role = 0, $cluster = null, $pla
       "taken_damage_per_min_s" => +$row[11],
       "stuns" => $row[12]/($row[16] == 0 ? 1 : $row[16]),
       "roshan_kills_with_team" => +$row[17],
+      "rampages" => +$row[18],
+      "longest_streak" => +$row[19],
       "lh_at10" => +$row[13],
       "lasthits_per_min_s" => +$row[14],
       "duration" => +$row[15],

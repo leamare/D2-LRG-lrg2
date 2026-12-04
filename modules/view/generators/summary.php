@@ -142,11 +142,13 @@ function rg_generator_summary($table_id, &$context, $hero_flag = true, $rank = f
       function($a, $k) {
         return implode(
           "", array_map(function($el, $i) use (&$k) {
+            $label = SUMMARY_KEYS_REPLACEMENTS[$el] ?? $el;
+            $title = $el === "longest_streak" ? " title=\"".htmlspecialchars(locale_string($el), ENT_QUOTES)."\"" : "";
             return "<th class=\"".
               (!$i ? "separator " : "").
               (in_array($el, VALUESORT_COLS_KEYS) ? "sorter-valuesort" : "").
-              "\" data-col-group=\"$k\">".
-              locale_string(SUMMARY_KEYS_REPLACEMENTS[$el] ?? $el).
+              "\"$title data-col-group=\"$k\">".
+              locale_string($label).
             "</th>";
           }, $a, array_keys($a))
         );
