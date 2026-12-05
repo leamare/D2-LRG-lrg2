@@ -213,7 +213,7 @@ function rg_view_generate_heroes_profiles() {
 
   $i = 0; $block = [];
   foreach ($data as $k => $v) {
-    $k = str_replace("_s", "", $k);
+    $k = str_ends_with($k, "_s") ? substr($k, 0, -2) : $k;
 
     if (strpos($k, "duration") !== FALSE || strpos($k, "_len") !== FALSE) {
       $v = convert_time($v);
