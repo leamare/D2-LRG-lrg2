@@ -116,7 +116,7 @@
       "group_regions_when_lower_than_limiter": false,
       "fallback_group": 199,
       "groups": {
-        "101": [1, 2],
+        "101": [1, 2, 27, 31],
         "1021": [3],
         "1022": [8, 9],
         "103": [4, 5, 16, 19],
