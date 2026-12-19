@@ -231,6 +231,16 @@ Additional parameters to inject in league json descriptor:
 * `allow_botmatches` (default false; skip public bot lobbies when OpenDota `human_players` is below 10)
 * `version_allowlist`
 * `version_denylist`
+* `smurfs_overrides` (optional object, `smurf_account_id => real_account_id`)
+* `smurfs_overrides_file` (optional path to a JSON object or CSV with the same mapping)
+* `player_names_overrides` (optional object, `account_id => fixed nickname`)
+* `player_names_map` (optional path to a JSON object or CSV with the same mapping)
+
+When both a file and an inline object are set, the file is loaded first and the inline object overrides it. Paths are relative to the working directory, or to `leagues/` when the file is not found there. A missing or empty file is logged and skipped. CSV rows are `id,value`, with or without a header (the header is the first row whose first cell is not an account id). Account id keys may be strings or integers.
+
+The fetcher applies these maps while adding a match, immediately before the SQL writes, after OpenDota/Stratz/cache data is already built. A player id found in the smurf map is replaced everywhere that match insert writes or looks up that player (`matchlines`, `adv_matchlines`, items, skill builds, starting items, wards including `destroyed_by`, runes, objective killers, chat report, fantasy points/awards, `players_c`, and the `players` row). Fixed nicknames are then looked up with the remapped account id.
+
+A fixed nickname is written only when that player is already due a nickname insert or update: a new player, or an existing one because `-n` is set. Players already stored are left alone without `-n`. If `players.name_fixed` is set, the nickname is not replaced; `-n` still follows that rule. See `templates/account_overrides.example.json`.
 
 And some things about the listen mode:
 
