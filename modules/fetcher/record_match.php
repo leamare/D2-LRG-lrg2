@@ -227,6 +227,28 @@ if (!$bad_replay && !empty($t_adv_matchlines)) {
   unset($aml);
 }
 
+lrg_apply_match_account_overrides(
+  $lrg_smurf_overrides ?? [],
+  $lrg_player_name_overrides ?? [],
+  $t_match,
+  $t_matchlines,
+  $t_adv_matchlines,
+  $t_items,
+  $t_skill_builds,
+  $t_starting_items,
+  $t_wards,
+  $t_runes,
+  $t_objectives,
+  $t_chat_report,
+  $t_fantasy_points,
+  $t_fantasy_awards,
+  $t_new_players,
+  $t_players ?? [],
+  $t_players_name_fixed ?? [],
+  !empty($update_names),
+  $updated_names ?? []
+);
+
 // --- Players ---
 if (!empty($t_new_players)) {
   $rows = [];

@@ -25,11 +25,17 @@ if ($lg_settings['main']['teams']) {
 }
 
 $t_players = [];
-$sql = "SELECT playerid, nickname FROM players;";
-if ($conn->multi_query($sql) === TRUE) {
+$t_players_name_fixed = [];
+$player_sql = "SELECT playerid, nickname";
+if (!empty($schema['players_fixname'])) $player_sql .= ", name_fixed";
+$player_sql .= " FROM players;";
+if ($conn->multi_query($player_sql) === TRUE) {
   $res = $conn->store_result();
   for ($row = $res->fetch_row(); $row != null; $row = $res->fetch_row()) {
     $t_players[(int)$row[0]] = $row[1];
+    if (!empty($schema['players_fixname'])) {
+      $t_players_name_fixed[(int)$row[0]] = (int)$row[2];
+    }
   }
   $res->free_result();
 } else die("Something went wrong: " . $conn->error . "\n");

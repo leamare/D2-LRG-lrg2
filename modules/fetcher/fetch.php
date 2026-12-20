@@ -6,6 +6,7 @@
  */
 
 include_once __DIR__.'/comebacks.php';
+include_once __DIR__.'/account_overrides.php';
 include_once __DIR__.'/skillPriority.php';
 include_once __DIR__.'/fetch_valve_api.php';
 include_once __DIR__.'/fetch_league_info.php';
@@ -29,7 +30,8 @@ function fetch($match) {
   $use_full_stratz, $scheduled_wait_period, $steamapikey, $force_await, $players_list, $rank_limit, $stratztoken, $ignore_stratz,
   $update_unparsed, $request_unparsed_players, $stratz_graphql, $api_cooldown_seconds, $update_names, $updated_names, $rewrite_existing,
   $ignore_abandons, $lastversion, $schema, $min_duration_seconds, $min_score_side, $fallback_valveapi, $meta_spells_tags_flip,
-  $addition_mode, $present_tables, $missing_tables, $cache_was_incomplete, $repair_mode;
+  $addition_mode, $present_tables, $missing_tables, $cache_was_incomplete, $repair_mode,
+  $lrg_smurf_overrides, $lrg_player_name_overrides, $t_players_name_fixed;
 
   $t_match = [];
   $fetch_source = null; // 1=opendota 2=stratz 3=od .json cache; lrgcache keeps its own
