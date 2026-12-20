@@ -227,8 +227,6 @@ if (!$bad_replay && !empty($t_adv_matchlines)) {
   unset($aml);
 }
 
-// Smurf ids and fixed nicknames, after cache write and immediately before SQL.
-// Draft rows have no account id. Team-name upserts are unchanged.
 lrg_apply_match_account_overrides(
   $lrg_smurf_overrides ?? [],
   $lrg_player_name_overrides ?? [],
