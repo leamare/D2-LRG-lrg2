@@ -8,7 +8,8 @@ function match_card($mid) {
   if ($vars['simple_matchcard']) return match_card_min($mid);
 
   $match = [
-    "match_id" => $mid
+    "match_id" => $mid,
+    "synthetic_match_id" => !empty($report['matches_additional'][$mid]['synthetic_match_id']),
   ];
   
   if (empty($mid)) return null;
@@ -185,6 +186,7 @@ function match_card_min($match) {
 
   return [
     'match_id' => $match,
+    'synthetic_match_id' => !empty($report['matches_additional'][$match]['synthetic_match_id']),
     'string' => isset($report['match_parts_strings']) ? $report['match_parts_strings'][$match] ?? null : null,
     'series_num' => isset($report['match_parts_series_num']) ? $report['match_parts_series_num'][$match] ?? null : null,
     'lid' => isset($report['matches_additional'][$match]['lid']) ? $report['matches_additional'][$match]['lid'] ?? null : null,

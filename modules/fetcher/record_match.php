@@ -353,6 +353,7 @@ if (!$_addition_existing) {
       : "") .
     (($schema['matches_avg_rank'] ?? false) ? "avg_rank, " : "") .
     (($schema['matches_source'] ?? false) ? "source, " : "") .
+    (($schema['matches_synthetic'] ?? false) ? "synthetic_match_id, " : "") .
     "stomp, comeback, cluster, version) VALUES (" .
     $mid . ", " . ($t_match['radiantWin'] ? "true" : "false") . ", " . $t_match['duration'] . ", " .
     $t_match['modeID'] . ", " . $t_match['leagueID'] . ", " . $t_match['start_date'] . ", " .
@@ -378,6 +379,9 @@ if (!$_addition_existing) {
       : "") .
     (($schema['matches_source'] ?? false)
       ? (($t_match['source'] ?? null) !== null && $t_match['source'] !== '' ? (int)$t_match['source'] : 'null') . ", "
+      : "") .
+    (($schema['matches_synthetic'] ?? false)
+      ? (!empty($t_match['synthetic_match_id']) ? "1" : "0") . ", "
       : "") .
     ($t_match['stomp'] ?? 0) . ", " . $t_match['comeback'] . ", " .
     ($t_match['cluster'] ?? 0) . ", " . $t_match['version'] . ");";
@@ -433,6 +437,9 @@ if (!$_addition_existing) {
   }
   if (!empty($schema['matches_source']) && ($t_match['source'] ?? null) !== null && $t_match['source'] !== '') {
     $sets[] = "source = ".(int)$t_match['source'];
+  }
+  if (!empty($schema['matches_synthetic'])) {
+    $sets[] = "synthetic_match_id = ".(!empty($t_match['synthetic_match_id']) ? "1" : "0");
   }
   if (!empty($sets)) {
     $sql = "UPDATE matches SET ".implode(', ', $sets)." WHERE matchid = $mid";

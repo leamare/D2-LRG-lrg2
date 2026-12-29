@@ -19,6 +19,8 @@ $schema = [
   'matches_seq_num' => false, // seq_num, tower/rax status, players_c, heroes_c, team_ids_c
   'matches_avg_rank' => false,
   'matches_source' => false, // 1=opendota 2=stratz 3=od cache (not lrgcache)
+  'matches_synthetic' => false, // synthetic_match_id flag (VOD/screenshot recoveries)
+  'matches_failed_extra' => false, // is_missing, is_synthetic, metadata
   'matchlines_player_slot' => false,
   'adv_matchlines_tormentors' => false,
   'adv_matchlines_roles' => false, // role, lane_won, networth
@@ -120,8 +122,25 @@ for ($row = $query_res->fetch_row(); $row != null; $row = $query_res->fetch_row(
   if ($row[0] == "source") {
     $schema['matches_source'] = true;
   }
+  if ($row[0] == "synthetic_match_id") {
+    $schema['matches_synthetic'] = true;
+  }
 }
 $query_res->free_result();
+
+if (!empty($schema['matches_failed'])) {
+  $sql = "DESCRIBE matches_failed;";
+  if ($conn->multi_query($sql) === FALSE)
+    die("[F] Unexpected problems when requesting database.\n".$conn->error."\n");
+  $query_res = $conn->store_result();
+  for ($row = $query_res->fetch_row(); $row != null; $row = $query_res->fetch_row()) {
+    if ($row[0] == "is_missing") {
+      $schema['matches_failed_extra'] = true;
+      break;
+    }
+  }
+  $query_res->free_result();
+}
 
 $sql = "DESCRIBE matchlines;";
 if ($conn->multi_query($sql) === FALSE)

@@ -138,6 +138,8 @@ Applies missing tables, foreign keys and column migrations to an existing league
 php tools/update_schema.php -lLEAGUE_TAG
 ```
 
+This adds `matches.synthetic_match_id` (default 0) and the extra `matches_failed` columns `is_missing`, `is_synthetic`, and `metadata`. Existing rows stay unchanged.
+
 ### rg_backup
 
 Creates/restores backup.
@@ -328,6 +330,11 @@ Tools are additional scripts that can be used for specific things. All of them s
 * `update_rosters` - updates official rosters for all teams in report. Args: `-l%LEAGUETAG%`
 * `update_playerids` - updates missing ranked playerids
 * `matchlist_intersect` - computes the intersection of two matchlist files and writes the result to a file. Args: `<A.list> <B.list> [-f output.list] [-R]`. By default writes matches present in both A and B back to A (or to `-f` if specified). With `-R` writes matches that are in A but not in B (set difference A \ B). Comment lines and blank lines are ignored; output order follows A. Example: `php tools/matchlist_intersect.php matchlists/a.list matchlists/b.list -f matchlists/common.list`
+* `record_missing_match` - records a match that is known to have happened but cannot be fully restored. Writes `matches_failed` with `is_missing`, `is_synthetic`, and JSON `metadata` (`players`, `heroes`, `teams`). Args: `-l%LEAGUETAG%`, `-m%MATCHID%`, optional `--synthetic`, optional `-j` metadata JSON or a path to a JSON file, `-f%FILE%` for one record or a list of records, `--list` to print current rows. Example: `php tools/record_missing_match.php -ltestleague -m1234567890 --synthetic -j '{"players":[1,2],"heroes":[14,11],"teams":[10,20]}'`
+
+### Synthetic match IDs
+
+A recovered match with no Valve ID can be stored under a synthetic numeric ID and marked with top-level `"synthetic_match_id": true` in its `.lrgcache.json`. The fetcher copies that flag into `matches.synthetic_match_id`. Reports expose the real stored ID plus the flag. The web UI shows a synthetic ID with the last four digits replaced by `XXXX` and does not link it to OpenDota, Dotabuff, Stratz, or Valve.
 ## Connection resources
 
 MySQL connections are defined as named **resources** in `rg_settings.json`:

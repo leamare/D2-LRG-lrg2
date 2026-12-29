@@ -103,6 +103,7 @@ $process_match = function (int $m, mysqli $connLocal) use ($cache_file, $skip, $
   }
 
   $match['matches'] = $r[0];
+  $match['synthetic_match_id'] = !empty($r[0]['synthetic_match_id']);
 
   $q = "select * from matchlines where matchid = $m;";
   $match['matchlines'] = instaquery($connLocal, $q);
