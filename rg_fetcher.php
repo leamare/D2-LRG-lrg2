@@ -32,6 +32,12 @@ include_once("modules/commons/schema.php");
 include_once("modules/fetcher/queue_init.php");
 include_once("modules/fetcher/objects_prep.php");
 
+$lrg_smurf_overrides = lrg_load_smurf_overrides($lg_settings ?? []);
+$lrg_player_name_overrides = lrg_load_player_name_overrides($lg_settings ?? []);
+if ($lrg_smurf_overrides || $lrg_player_name_overrides) {
+  echo "[ ] Account overrides: ".count($lrg_smurf_overrides)." smurf(s), ".count($lrg_player_name_overrides)." fixed name(s)\n";
+}
+
 if (!empty($schema['matches_failed'])) {
   lrg_match_fail_drop_recorded($conn);
 }
