@@ -67,8 +67,9 @@ function rg_generator_matches_list($table_id, &$context, $series_filter = null) 
       $series_id = ($report['series'][$series_tag]['seriesid'] ?? 0) ? $report['series'][$series_tag]['seriesid'] : $series_tag;
     }
 
+    $mid_display = lrg_match_is_synthetic($mid) ? lrg_mask_synthetic_match_id($mid) : $mid;
     $res .= "<tr>".
-            "<td>".$mid."</td>".
+            "<td>".$mid_display."</td>".
             "<td value=\"".(isset($report['match_participants_teams'][$mid]['radiant']) ? $report['match_participants_teams'][$mid]['radiant'] : 0)."\">".
               $team_radiant."</td>".
             "<td value=\"".(isset($report['match_participants_teams'][$mid]['dire']) ? $report['match_participants_teams'][$mid]['dire'] : 0)."\">".

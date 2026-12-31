@@ -62,6 +62,8 @@ $migration_order = [
   'matches_avg_rank',
   'matches_source',
   'adv_matchlines_tormentors',
+  'matches_synthetic',
+  'matches_failed_extra',
 ];
 
 $tables = lrg_existing_tables($conn);

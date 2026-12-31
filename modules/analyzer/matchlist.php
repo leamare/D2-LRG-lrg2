@@ -48,6 +48,7 @@ foreach ($result["matches"] as $matchid => $matchinfo) {
     version".
     ($schema['series'] ? ", seriesid" : "").
     (($lg_settings['ana']['tickets'] ?? false) ? ", leagueID" : "").
+    (!empty($schema['matches_synthetic']) ? ", synthetic_match_id" : "").
   " FROM matches WHERE matchid = $matchid;";
 
   if ($conn->multi_query($sql) === TRUE);
@@ -63,6 +64,7 @@ foreach ($result["matches"] as $matchid => $matchinfo) {
     "radiant_win" => (int)$row['radiantWin'],
     "date" => (int)$row['start_date'],
     "seriesid" => $schema['series'] ? (int)$row['seriesid'] : null,
+    "synthetic_match_id" => !empty($schema['matches_synthetic']) ? (int)!empty($row['synthetic_match_id']) : 0,
   ];
   if (($lg_settings['ana']['tickets'] ?? false) && isset($row['leagueID'])) {
     $result["matches_additional"][$matchid]["lid"] = (int)$row['leagueID'];

@@ -24,6 +24,7 @@ CREATE TABLE `matches` (
   `team_ids_c` json DEFAULT NULL,
   `avg_rank` smallint(5) UNSIGNED DEFAULT NULL,
   `source` tinyint(3) UNSIGNED DEFAULT 0,
+  `synthetic_match_id` tinyint(1) NOT NULL DEFAULT 0,
   PRIMARY KEY (`matchid`),
   UNIQUE KEY `matchid` (`matchid`),
   UNIQUE KEY `matches_matchid_radiantwin_IDX` (`matchid`,`radiantWin`) USING BTREE,

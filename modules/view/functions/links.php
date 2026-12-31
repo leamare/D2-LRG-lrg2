@@ -1,8 +1,21 @@
 <?php
 
+function lrg_match_is_synthetic($mid) {
+  global $report;
+  return !empty($report['matches_additional'][$mid]['synthetic_match_id']);
+}
+
+function lrg_mask_synthetic_match_id($mid) {
+  $s = (string)$mid;
+  $len = strlen($s);
+  if ($len <= 4) return str_repeat('X', $len);
+  return substr($s, 0, $len - 4).'XXXX';
+}
+
 function match_link($mid, $team = null, $winner = null) {
   global $link_provider, $links_providers, $report;
-  $midText = $mid;
+  $synthetic = lrg_match_is_synthetic($mid);
+  $midText = $synthetic ? lrg_mask_synthetic_match_id($mid) : $mid;
 
   $team_result = "match-string";
   if ($winner !== null) {
@@ -25,6 +38,10 @@ function match_link($mid, $team = null, $winner = null) {
     }
   } else {
     $midText = "<span class=\"$team_result\">".$midText."</span>";
+  }
+
+  if ($synthetic) {
+    return "<span class=\"matchlink matchlink-synthetic\">$midText</span>";
   }
 
   if (empty($links_providers))

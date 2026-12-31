@@ -246,6 +246,7 @@ function fetch($match) {
     $t_objectives = $matchdata['objectives'] ?? [];
     $t_chat_report = lrg_chat_report_rows($matchdata['chat_report'] ?? null) ?: null;
     $t_matches_ext = $matchdata['matches_ext'] ?? null;
+    $t_match['synthetic_match_id'] = !empty($matchdata['synthetic_match_id']) ? 1 : 0;
 
     if ($addition_mode && !empty($missing_tables)) {
       $od_cache_keys = [
@@ -2461,6 +2462,10 @@ function fetch($match) {
     $t_match['source'] = $fetch_source;
   }
 
+  if (!isset($t_match['synthetic_match_id'])) {
+    $t_match['synthetic_match_id'] = 0;
+  }
+
   echo "..Recording.";
 
   foreach ($t_matchlines as $i => &$ml) {
@@ -2548,6 +2553,7 @@ function fetch($match) {
       'matches_ext' => $t_matches_ext,
       'fantasy_mvp_points' => $t_fantasy_points,
       'fantasy_mvp_awards' => $t_fantasy_awards,
+      'synthetic_match_id' => !empty($t_match['synthetic_match_id']),
     ];
 
     if (function_exists('lrg_detect_bot_match')) {
